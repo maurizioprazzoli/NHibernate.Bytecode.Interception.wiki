@@ -22,7 +22,7 @@ Example of usage:
 
 And custom CustomBytecodeProviderInterceptor:
 
- class CustomBytecodeProviderInterceptor : EmptyBytecodeProviderInterceptor
+ public class CustomBytecodeProviderInterceptor : EmptyBytecodeProviderInterceptor
  {
     public override object CreateInstance(System.Type type)
     {
