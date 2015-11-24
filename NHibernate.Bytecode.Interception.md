@@ -17,36 +17,37 @@ This BytecodeProvider is capable to intercept following event:
 * NHibernate need to activate Proxy Object Example (Example ItemProxy), we can resolve this object from container and provide custom behaviors (we can also register and resolve this Proxy object is it's not present into contaner in order to inject some custom behaviors)
 
 Example of usage:
+`
+class CustomBytecodeProviderInterceptor : EmptyBytecodeProviderInterceptor
+{
+    public override object CreateInstance(System.Type type)
+    {
+        return null;
+    }
 
-`class CustomBytecodeProviderInterceptor : EmptyBytecodeProviderInterceptor`
-`{`
-    `public override object CreateInstance(System.Type type)`
-    `{`
-        `return null;`
-    `}`
+    public override object CreateInstance(System.Type type, bool nonPublic)
+    {
+        return null;
+    }
 
-    `public override object CreateInstance(System.Type type, bool nonPublic)`
-    `{`
-        `return null;`
-    `}`
+    public override object CreateInstance(System.Type type, object[] ctorArgs)
+    {
+        return null;
+    }
 
-    `public override object CreateInstance(System.Type type, object[] ctorArgs)`
-    `{`
-        `return null;`
-    `}`
+    public override object CreateProxyInstance(System.Type proxyType)
+    {
+        return null;
+    }
 
-    `public override object CreateProxyInstance(System.Type proxyType)`
-    `{`
-        `return null;`
-    `}`
+    public override object CreateProxyInstance(System.Type proxyType, object[] args)
+    {
+        return null;
+    }
 
-    `public override object CreateProxyInstance(System.Type proxyType, object[] args)`
-    `{`
-        `return null;`
-    `}`
+    public override void ProxyTypeCreated(System.Type proxyType)
+    {
 
-    `public override void ProxyTypeCreated(System.Type proxyType)`
-    `{`
-
-    `}`
-`}`
+    }
+}
+`
