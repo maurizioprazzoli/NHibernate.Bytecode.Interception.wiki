@@ -18,6 +18,10 @@ This BytecodeProvider is capable to intercept following event:
 
 Example of usage:
 
+`NHibernate.Cfg.Environment.BytecodeProvider = new NHibernate.Bytecode.Interception.Lightweight.BytecodeProviderImpl(new CustomBytecodeProviderInterceptor());`
+
+And custom CustomBytecodeProviderInterceptor:
+
  class CustomBytecodeProviderInterceptor : EmptyBytecodeProviderInterceptor
  {
     public override object CreateInstance(System.Type type)
